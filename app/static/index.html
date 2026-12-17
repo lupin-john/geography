@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>사진 위치 찾기</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>사진 위치 찾기</h1>
+  <nav>
+    <button data-tab="analyze" class="on">분석</button>
+    <button data-tab="history">기록</button>
+    <button data-tab="library">라이브러리</button>
+  </nav>
+</header>
+
+<main>
+<!-- 분석 -->
+<section id="tab-analyze">
+  <div class="card" id="upload-card">
+    <label class="pick">
+      <input type="file" id="file" accept="image/*">
+      <span id="pick-text">📷 사진 고르기</span>
+    </label>
+    <img id="preview" alt="" hidden>
+    <textarea id="extra" rows="2" placeholder="사진에서 보이는 글자나 아는 단서가 있으면 적어 주세요 (선택). 한 줄에 하나씩."></textarea>
+    <label class="check"><input type="checkbox" id="fast"> 빠르게 (정밀 확인 건너뛰기)</label>
+    <button id="go" class="primary" disabled>위치 찾기</button>
+    <p class="hint">위치 정보가 지워진 사진도 됩니다. 원본 사진일수록 정확해요.</p>
+  </div>
+
+  <div class="card" id="progress-card" hidden>
+    <h2>분석 중</h2>
+    <p id="msg" class="muted"></p>
+    <ol id="steps"></ol>
+  </div>
+
+  <div id="result" hidden>
+    <div class="card summary" id="summary"></div>
+    <div class="card"><div id="map"></div></div>
+    <div class="card"><h2>후보 위치</h2><div id="cands"></div></div>
+    <div class="card"><h2>사진에서 찾은 것</h2>
+      <div class="photo-wrap" id="photo-wrap"><img id="photo" alt=""><canvas id="overlay"></canvas></div>
+      <div id="found"></div>
+    </div>
+    <div class="card" id="ref-card" hidden><h2>비슷한 참조 사진</h2><div id="refs" class="grid"></div></div>
+    <div class="card"><h2>단서 추가하고 다시 분석</h2>
+      <textarea id="extra2" rows="3" placeholder="예: 간판에 '○○로 12' / 버스 번호 / 아는 지명"></textarea>
+      <details>
+        <summary>그림자로 위도 좁히기 (선택)</summary>
+        <p class="muted">사진 위를 차례로 눌러 주세요: ① 세워진 물체의 밑 ② 그 물체의 꼭대기 ③ 그 물체 그림자의 끝. 땅이 평평하고 정면에 가까울수록 정확합니다.</p>
+        <div class="row"><button id="shadow-start">사진에서 재기</button><span id="shadow-read" class="muted"></span></div>
+        <div class="row">
+          <label>촬영 시각 <input type="datetime-local" id="shadow-time"></label>
+        </div>
+      </details>
+      <label class="check"><input type="checkbox" id="force-terrain"> 산 능선 비교 꼭 하기</label>
+      <button id="rerun" class="primary">다시 분석</button>
+    </div>
+    <div class="card"><h2>단계별 기록</h2><ol id="steps-done"></ol><ul id="notes" class="muted small"></ul></div>
+    <button id="new" class="wide">새 사진 분석</button>
+  </div>
+</section>
+
+<!-- 기록 -->
+<section id="tab-history" hidden>
+  <div class="card"><h2>지난 분석</h2><div id="hist"></div></div>
+</section>
+
+<!-- 라이브러리 -->
+<section id="tab-library" hidden>
+  <div class="card">
+    <h2>참조 사진 라이브러리</h2>
+    <p class="muted">위치가 기록된 공개 사진을 미리 모아 두면, 올린 사진과 모양을 비교해 장소를 찾습니다. 사진 파일은 저장하지 않고 비교값만 저장해서 용량이 작아요. 중간에 멈춰도 이어서 받습니다.</p>
+    <div id="lib-total"></div>
+    <div id="lib-progress"></div>
+    <div id="areas" class="areas"></div>
+    <div class="row">
+      <label>출처 <select id="lib-source"><option value="commons">위키미디어 공용</option><option value="mapillary">Mapillary 거리 사진</option></select></label>
+      <button id="lib-stop">멈추기</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>지자체 시설물 예시</h2>
+    <p class="muted">도시마다 다른 맨홀 뚜껑·버스·정류장 모양 예시를 모읍니다 (몇 분 걸림).</p>
+    <div id="cue-status"></div>
+    <button id="cue-build">예시 모으기</button>
+  </div>
+  <div class="card small muted" id="health"></div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

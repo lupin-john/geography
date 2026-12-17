@@ -1,0 +1,12 @@
+# torch / torchvision 은 setup.sh 에서 CPU 전용판으로 먼저 설치함 (용량 절약)
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+requests>=2.31
+numpy>=1.26
+pillow>=10.2
+pillow-heif>=0.16
+opencv-python-headless>=4.8
+easyocr>=1.7.1
+open_clip_torch>=2.24
+pytest>=8

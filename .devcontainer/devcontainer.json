@@ -1,0 +1,14 @@
+{
+  "name": "사진 위치 찾기",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bookworm",
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  "postCreateCommand": "bash setup.sh",
+  "postStartCommand": "bash run.sh",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "사진 위치 찾기", "onAutoForward": "notify" }
+  },
+  "customizations": {
+    "codespaces": { "openFiles": ["사용법.md"] }
+  }
+}

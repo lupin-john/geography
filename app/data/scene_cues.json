@@ -1,0 +1,79 @@
+{
+  "_note": "CLIP 영어 문장으로 장면을 분류함. regions 가 있는 항목만 위치 점수에 들어가고, 나머지는 화면 표시와 다른 단계(지형 비교 등) 판단용. 근거가 약한 단서는 strength를 낮게 둠.",
+  "groups": {
+    "setting": {
+      "title": "장소 종류",
+      "show_min": 0.15,
+      "options": {
+        "도심 고층빌딩": {"prompts": ["a photo of a dense city center with tall buildings in South Korea", "a downtown street with skyscrapers"]},
+        "주택가 골목": {"prompts": ["a narrow residential alley with low houses and villas in Korea", "a small street in a residential neighborhood"]},
+        "아파트 단지": {"prompts": ["a Korean apartment complex with many identical high-rise apartment buildings", "apartment blocks with numbers painted on the walls"]},
+        "상가 거리": {"prompts": ["a busy shopping street with many shop signs", "a street lined with restaurants and store signboards"]},
+        "시골 마을": {"prompts": ["a rural village in the Korean countryside", "a small farming village with low houses"]},
+        "논밭": {"prompts": ["rice paddies and farm fields", "agricultural fields in the countryside"]},
+        "산·숲": {"prompts": ["a mountain trail in a forest", "a forested mountain landscape"]},
+        "바닷가·해변": {"prompts": ["a sandy beach by the sea", "a seaside coast with waves"]},
+        "항구": {"prompts": ["a harbor with fishing boats", "a port with ships and cranes"]},
+        "강변·호수": {"prompts": ["a river bank with a park", "a lake surrounded by hills"]},
+        "큰 도로": {"prompts": ["a wide multi-lane road or highway", "an expressway with cars"]},
+        "공원·광장": {"prompts": ["a city park with trees and walking paths", "an open public plaza"]},
+        "실내": {"prompts": ["an indoor photo inside a building", "the interior of a room or a shop"]}
+      }
+    },
+    "feature": {
+      "title": "눈에 띄는 것",
+      "show_min": 0.2,
+      "options": {
+        "해당 없음": {"prompts": ["an ordinary photo", "a normal street scene"]},
+        "제주 현무암 돌담": {"prompts": ["a wall made of black porous volcanic basalt stones", "black lava rock stone walls around fields on Jeju island"],
+          "regions": [{"level": "province", "names": ["제주특별자치도"], "strength": 3.0, "min_p": 0.45, "why": "현무암 돌담은 제주에 많음"}]},
+        "돌하르방": {"prompts": ["a dol hareubang stone grandfather statue from Jeju island"],
+          "regions": [{"level": "province", "names": ["제주특별자치도"], "strength": 3.5, "min_p": 0.45, "why": "돌하르방은 제주 상징"}]},
+        "감귤밭": {"prompts": ["a tangerine orchard with orange fruits on trees", "citrus trees with tangerines"],
+          "regions": [{"level": "province", "names": ["제주특별자치도"], "strength": 2.0, "min_p": 0.5, "why": "감귤밭은 대부분 제주"}]},
+        "야자수": {"prompts": ["palm trees lining a road", "a palm tree by the sea"],
+          "regions": [{"level": "province", "names": ["제주특별자치도"], "strength": 0.8, "min_p": 0.5, "why": "길가 야자수는 제주에 흔함 (남해안 일부에도 있음)"}]},
+        "녹차밭": {"prompts": ["green tea plantation rows on a hillside"],
+          "regions": [{"level": "province", "names": ["전라남도", "제주특별자치도", "경상남도"], "strength": 1.0, "min_p": 0.5, "why": "녹차밭은 보성·제주·하동 등"}]},
+        "한옥": {"prompts": ["traditional Korean hanok houses with curved tiled roofs", "a hanok village"]},
+        "사찰": {"prompts": ["a Korean Buddhist temple with colorful painted wooden eaves", "a temple gate in the mountains"]},
+        "궁궐·성곽": {"prompts": ["a Korean royal palace", "an old stone fortress wall"]},
+        "재래시장": {"prompts": ["a traditional Korean market with stalls under a roof"]},
+        "다리": {"prompts": ["a large bridge over water", "a suspension bridge"]},
+        "지하철역": {"prompts": ["a subway station entrance or platform"]},
+        "교회 십자가": {"prompts": ["a church with a red neon cross on the roof"]},
+        "벽화 마을": {"prompts": ["colorful murals painted on houses on a hillside village"]}
+      }
+    },
+    "season": {
+      "title": "계절",
+      "show_min": 0.3,
+      "options": {
+        "봄 꽃": {"prompts": ["cherry blossoms in spring", "spring flowers blooming"]},
+        "여름 초록": {"prompts": ["lush green trees in summer"]},
+        "가을 단풍": {"prompts": ["autumn foliage with red and yellow leaves"]},
+        "겨울 앙상한 나무": {"prompts": ["bare trees in winter without leaves"]},
+        "눈": {"prompts": ["snow on the ground in winter"]}
+      }
+    },
+    "time": {
+      "title": "시간대",
+      "show_min": 0.3,
+      "options": {
+        "낮": {"prompts": ["a photo taken in daylight"]},
+        "해질녘": {"prompts": ["a photo taken at sunset or sunrise with golden light"]},
+        "밤": {"prompts": ["a photo taken at night with street lights"]}
+      }
+    },
+    "view": {
+      "title": "멀리 보이는 것",
+      "show_min": 0.3,
+      "options": {
+        "먼 산 능선": {"prompts": ["distant mountain ridges on the horizon", "a mountain skyline in the background"]},
+        "바다 수평선": {"prompts": ["the sea horizon in the distance"]},
+        "가까운 풍경만": {"prompts": ["a close-up view with no horizon visible", "buildings blocking the view of the sky"]},
+        "도시 스카이라인": {"prompts": ["a city skyline with many buildings in the distance"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# 내 사진, 분석 결과, 참조 라이브러리, 모델 파일은 GitHub에 올리지 않음
+geo-data/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
